@@ -5,7 +5,9 @@ use crate::query_bus::QueryBus;
 use crate::services::{ExplorerService, ProvidersIntrospectionResult};
 use nest_core::{
     injector::instance_wrapper::InjectionToken,
-    interfaces::module_definition_interface::{ModuleDefinition, ModuleMetadata, NativeProvider},
+    interfaces::module_definition_interface::{
+        ModuleDefinition, ModuleMetadata, NativeModule, NativeProvider,
+    },
 };
 use std::sync::{Arc, Mutex};
 
@@ -64,7 +66,7 @@ impl CqrsModule {
     }
 
     pub fn definition() -> ModuleDefinition {
-        ModuleDefinition::static_module(Self::module_metadata())
+        <Self as NativeModule>::definition()
     }
 
     pub fn with_explorer(options: CqrsModuleOptions, explorer_service: ExplorerService) -> Self {
@@ -306,5 +308,11 @@ mod tests {
             .expect_err("event bus should rethrow configured handler errors");
 
         assert_eq!(error, CqrsError::InvalidEventsHandler);
+    }
+}
+
+impl NativeModule for CqrsModule {
+    fn definition() -> ModuleDefinition {
+        ModuleDefinition::static_module(Self::module_metadata())
     }
 }

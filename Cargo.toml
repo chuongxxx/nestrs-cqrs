@@ -14,9 +14,9 @@ documentation = "https://docs.rs/nestrs-cqrs-rs"
 name = "cqrs"
 
 [dependencies]
-nest-core = { path = "../nestrs-nest/packages/core", package = "nestrs-nest", version = "0.2.1" }
-cqrs-macros = { path = "../nestrs-cqrs-macros", package = "nestrs-cqrs-macros", version = "0.1.0" }
+nest-core = { package = "nestrs-nest", version = "0.2.4" }
+cqrs-macros = { package = "nestrs-cqrs-macros", version = "0.1.0" }
 
 [dev-dependencies]
-nest-testing = { path = "../nestrs-nest/packages/testing", package = "nestrs-testing", version = "0.1.0" }
+nest-testing = { package = "nestrs-testing", version = "0.1.0" }
 tokio = { version = "1", features = ["macros", "rt"] }

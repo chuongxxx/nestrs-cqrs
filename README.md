@@ -88,3 +88,11 @@ See [`DEPENDENCIES.md`](DEPENDENCIES.md) for the working dependency port plan an
 ## Parity Notes
 
 Nest-specific runtime behavior such as decorators, reflection metadata, automatic provider discovery, request-scoped resolution, and RxJS sagas is represented by explicit Rust APIs. The remaining gaps are tracked in [`TASKS.md`](TASKS.md).
+
+### Import CQRS buses by type
+
+A module exposing the default buses can use `#[Module(imports = [CqrsModule])]`
+and inject the exported `Arc<Mutex<CommandBus>>`,
+`Arc<Mutex<QueryBus>>`, or `Arc<Mutex<EventBus>>`. The existing
+`CqrsModule::definition()` produces the same static module. Keep custom
+`for_root` / `for_root_async` setup where options are needed.
